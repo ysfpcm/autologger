@@ -40,6 +40,9 @@ export function createDailyGenerationLimit(storage: Storage | null, now = () => 
   };
 
   return {
+    isPersistent() {
+      return storage !== null;
+    },
     remaining() {
       return DAILY_GENERATION_LIMIT - read().count;
     },

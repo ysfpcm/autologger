@@ -72,6 +72,7 @@ export default function Component() {
   const [generationTimer, setGenerationTimer] = useState(7);
   const [generationsLeft, setGenerationsLeft] = useState(DAILY_GENERATION_LIMIT);
   const [isLimitReady, setIsLimitReady] = useState(false);
+  const [isLimitPersistent, setIsLimitPersistent] = useState(true);
   const [warning, setWarning] = useState<'limit' | 'generated' | null>(null);
   const [hasGeneratedCurrentLog, setHasGeneratedCurrentLog] = useState(false);
   const [savedLogs, setSavedLogs] = useState<SavedCallLog[]>([]);
@@ -94,6 +95,7 @@ export default function Component() {
     const refreshLimit = () => {
       const remaining = generationLimit.current.remaining();
       setGenerationsLeft(remaining);
+      setIsLimitPersistent(generationLimit.current.isPersistent());
       if (remaining > 0) {
         setWarning((current) => current === 'limit' ? null : current);
       }
@@ -148,6 +150,7 @@ export default function Component() {
     // Check both conditions: generations left and if current log already has generation
     const remaining = generationLimit.current.remaining();
     setGenerationsLeft(remaining);
+    setIsLimitPersistent(generationLimit.current.isPersistent());
     if (remaining <= 0) {
       showTemporaryWarning('limit');
       return;
@@ -176,6 +179,7 @@ export default function Component() {
         setIsGenerating(false);
         setGenerationTimer(7);
         const remaining = generationLimit.current.consume();
+        setIsLimitPersistent(generationLimit.current.isPersistent());
         if (remaining === null) {
           setGenerationsLeft(0);
           showTemporaryWarning('limit');
@@ -286,6 +290,11 @@ export default function Component() {
             <div className="text-gray-600 mb-2">
               Generations remaining today: {generationsLeft}
             </div>
+            {isLimitReady && !isLimitPersistent && (
+              <div role="status" className="text-amber-700 mb-2">
+                Browser storage is unavailable. Generations in this session may not be saved if the page is reloaded or closed.
+              </div>
+            )}
             <div role="status" className="text-gray-600 mb-2">
               Added call logs: {savedLogs.length}. Logs are available only until this page is reloaded or closed.
             </div>
