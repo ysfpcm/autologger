@@ -100,7 +100,7 @@ Commit your changes (git commit -am 'Add some feature').
 Push to the branch (git push origin feature/new-feature).
 Open a Pull Request.
 License
-This project is licensed under the MIT License. See the LICENSE file for more details.
+This repository does not currently include a license file.
 
 Author
 Marc
@@ -115,4 +115,3 @@ Copy code
 - **Usage**: Brief description of the call log generation process.
 - **Technologies**: Lists the technologies used in the project.
 - **Contributing**: Basic guidelines for contributing to the project.
-- **License**: A placeholder for licensing information. You can add an actual license file if needed.
